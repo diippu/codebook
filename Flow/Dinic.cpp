@@ -18,7 +18,7 @@ struct Dinic {
     }
     void add_edge(int v, int u, int cap) {
         edges.emplace_back(v, u, cap);
-        edges.emplace_back(u, v, cap); // cap if undirected, otherwise 0;
+        edges.emplace_back(u, v, cap); // cap if undirected, otherwise 0;(e.g., Bipartite MVC/MIS)
         adj[v].push_back(m);
         adj[u].push_back(m + 1);
         m += 2;
@@ -66,7 +66,7 @@ struct Dinic {
             }
         }
         return f;
-    }
+}
     vector<int> min_cut() {
         vector<int> vis(n, 0);
         queue<int> q;
@@ -84,5 +84,31 @@ struct Dinic {
             }
         }
         return vis;  // vis[v] = 1 → S-side of cut
-    }
-};
+    }};
+// --- Bipartite Minimum Vertex Cover & Maximum Independent Set ---
+    // Assumes bipartite graph partitioned into Left set L and Right set R:
+    //   - Source `s` has directed edges (s -> u, cap = 1) for all u in L
+    //   - Sink `t` has directed edges (v -> t, cap = 1) for all v in R
+    //   - Original bipartite edges are directed (u -> v, cap = 1 or flow_inf)
+    // Returns {MVC_nodes, MIS_nodes} after computing max flow.
+    pair<vector<int>, vector<int>> bipartite_mvc_mis(const vector<int>& L, const vector<int>& R) {
+        flow();                    // 1. Compute Max Matching (Max Flow)
+        vector<int> vis = min_cut(); // 2. Find nodes reachable from s via alternating paths
+        vector<int> mvc, mis;
+        // For Left partition L:
+        //   Unreachable from s (!vis[u]) -> in MVC (its edge s->u was saturated & cut)
+        //   Reachable from s    (vis[u])  -> in MIS
+        for (int u : L) {
+            if (!vis[u]) mvc.push_back(u);
+            else         mis.push_back(u);
+        }
+        // For Right partition R:
+        //   Reachable from s    (vis[v])  -> in MVC (its edge v->t was saturated & cut)
+        //   Unreachable from s (!vis[v]) -> in MIS
+        for (int v : R) {
+            if (vis[v])  mvc.push_back(v);
+            else         mis.push_back(v);
+        }
+        // Guarantee: mvc.size() == max_flow, and mvc.size() + mis.size() == L.size() + R.size()
+        return {mvc, mis};
+    }};
