@@ -50,4 +50,10 @@ Circumradius R = (a*b*c) / (4*Area)
 Angle between vectors:
 cos(theta) = dot(u,v)/(|u||v|)
 */
+/* ---------- CAUCHY–SCHWARZ INEQUALITY ----------
+For any two sequences a[i] and b[i]:
 
+(sum(a[i] * b[i]))^2 <= sum(a[i]^2) * sum(b[i]^2)
+
+Equality holds when the two sequences are proportional.
+*/
