@@ -1,36 +1,52 @@
-using ll = long long;
-const int N = 1e5 + 5;
-const int mod = 1e9 + 7;
-vector<ll> t(4 * N, 0), lazy(4 * N, 0);
-void push(int ind, int al, int ar) {
-    int mid = al + (ar - al) / 2;
-    lazy[2 * ind] += lazy[ind]; 
-    t[2 * ind] += (mid - al + 1) * lazy[ind];
-    lazy[2 * ind + 1] += lazy[ind];
-    t[2 * ind + 1] += (ar - mid) * lazy[ind];
-    lazy[ind] = 0; 
+struct node {
+    ll sum;
+    node() {
+        sum = 0;
+    }
+};
+const int N = 2e5 + 5;
+const ll inf = (ll) 1e18;
+vector<node> seg1(4 * N), seg2(4 * N);
+vector<ll> lazy1(4 * N, 0), lazy2(4 * N, 0); 
+
+void push(int ind, int al, int ar, vector<node> &seg, vector<ll> &lazy) {
+    seg[ind].sum += 1ll * (ar - al + 1) * lazy[ind];
+    if(al != ar) {
+        lazy[2 * ind] += lazy[ind];
+        lazy[2 * ind + 1] += lazy[ind];
+    }
+    lazy[ind] = 0;
 }
-void update(int ind, int al, int ar, int l, int r, int v) {
-    if(r < al or l > ar) return;
-    if(l <= al and ar <= r) {
-        t[ind] += 1ll * (ar - al + 1) * v;
-        lazy[ind] += v;
+
+node merge(node a, node b) {
+    node cur;
+    cur.sum = a.sum + b.sum;
+    return cur;
+}
+
+void update(int ind, int al, int ar, int l, int r, ll val, vector<node> &seg, vector<ll> &lazy) {
+    push(ind, al, ar, seg, lazy);
+    if(l <= al && ar <= r) {
+        lazy[ind] += val;
+        push(ind, al, ar, seg, lazy);
         return;
     }
-    push(ind, al, ar);
-    int mid = al + (ar - al) / 2;
-    update(2 * ind, al, mid, l, r, v);
-    update(2 * ind + 1, mid + 1, ar, l, r, v);
-    t[ind] = t[2 * ind] + t[2 * ind + 1];
+    if(r < al || l > ar) return;
+    int mid = (al + ar) / 2;
+    update(2 * ind, al, mid, l, r, val, seg, lazy);
+    update(2 * ind + 1, mid + 1, ar, l, r, val, seg, lazy);
+    seg[ind] = merge(seg[2 * ind], seg[2 * ind + 1]);
 }
-ll query(int ind, int al, int ar, int l, int r) {
-    if(r < al or l > ar) return 0;
-    if(l <= al and ar <= r) {
-        return t[ind];
+
+node query(int ind, int al, int ar, int l, int r, vector<node> &seg, vector<ll> &lazy) {
+    push(ind, al, ar, seg, lazy);
+    if(l <= al && ar <= r) return seg[ind];
+    if(l > ar || r < al) {
+        node cur; 
+        return cur;
     }
-    push(ind, al, ar);
-    int mid = al + (ar - al) / 2;
-    ll left = query(2 * ind, al, mid, l, r);
-    ll rgt = query(2 * ind + 1, mid + 1, ar, l, r);
-    return left + rgt;
+    int mid = (al + ar) / 2;
+    node left = query(2 * ind, al, mid, l, r, seg, lazy);
+    node rt = query(2 * ind + 1, mid + 1, ar, l, r, seg, lazy);
+    return merge(left, rt);
 }
