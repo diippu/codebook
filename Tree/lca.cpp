@@ -1,39 +1,4 @@
-const int B = 25;
-const int N = 2e5 + 5;
-vector<int> adj[N];
-vector<int> dep(N, -1);
-vector<vector<int>> par(B, vector<int> (N, 0));
-void dfs(int u, int p) {
-    par[0][u] = p;
-    dep[u] = dep[p] + 1;
-    for (auto v : adj[u]) if(v != p) {
-        dfs(v, u); 
-    }
-}
-int lca(int u, int v) {
-    if(dep[v] > dep[u]) swap(u, v);
-    int d = dep[u] - dep[v];
-    for (int i = B - 1; i >= 0; --i) {
-        if(d & (1 << i)) u = par[i][u];
-    }
-    for (int i = B - 1; i >= 0; --i) {
-        if(par[i][u] != par[i][v]) {
-            u = par[i][u];
-            v = par[i][v];
-        }
-    }
-    return (u == v ? u : par[0][u]);
-}
-
-
-
-
-
-
-// complete LCA one : 
-
 const int N = 3e5 + 9, LG = 18;
-
 vector<int> g[N];
 int par[N][LG + 1], dep[N], sz[N];
 void dfs(int u, int p = 0) {
@@ -70,19 +35,4 @@ int go(int u, int v, int k) {
   if (dep[l] + k <= dep[u]) return kth(u, k);
   k -= dep[u] - dep[l];
   return kth(v, dep[v] - dep[l] - k);
-}
-int32_t main() {
-  int n; cin >> n;
-  for (int i = 1; i < n; i++) {
-    int u, v; cin >> u >> v;
-    g[u].push_back(v);
-    g[v].push_back(u);
-  }
-  dfs(1);
-  int q; cin >> q;
-  while (q--) {
-    int u, v; cin >> u >> v;
-    cout << dist(u, v) << '\n';
-  }
-  return 0;
 }
