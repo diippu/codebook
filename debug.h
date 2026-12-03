@@ -1,6 +1,5 @@
 #include "stdc++.h"
 using namespace std;
-
 /*
 DEBUG TEMPLATE
 https://codeforces.com/blog/entry/91347
