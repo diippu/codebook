@@ -1,7 +1,3 @@
-#include<bits/stdc++.h>
-using namespace std;
-
-using ll = long long;
 namespace PollardRho {
   mt19937 rnd(chrono::steady_clock::now().time_since_epoch().count());
   const int P = 1e6 + 9;
@@ -90,8 +86,6 @@ namespace PollardRho {
   }
 }
 int32_t main() {
-  ios_base::sync_with_stdio(0);
-  cin.tie(0);
   PollardRho::init();
   int t; cin >> t;
   while (t--) {
@@ -103,4 +97,3 @@ int32_t main() {
   }
   return 0;
 }
-// https://judge.yosupo.jp/problem/factorize
