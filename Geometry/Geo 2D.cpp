@@ -380,7 +380,6 @@ int get_circle(line u, PT q, double r1, circle &c1, circle &c2) {
     c2 = circle(p2, r1);
     return 2;
 }
-
 // returns area of intersection between two circles
 double circle_circle_area(PT a, double r1, PT b, double r2) {
     double d = (a - b).norm();
@@ -426,8 +425,6 @@ int tangents_lines_from_circle(PT c1, double r1, PT c2, double r2, bool inner, l
     if (out.size() == 2) v = line(out[1].first, out[1].second);
     return 1 + (h2 > 0);
 }
-
-
 double area_of_triangle(PT a, PT b, PT c) {
     return fabs(cross(b - a, c - a) * 0.5);
 }
@@ -551,7 +548,6 @@ int is_point_in_polygon(vector<PT> &p, const PT& z) { // O(n)
     int k = winding_number(p, z);
     return k == 1e9 ? 0 : k == 0 ? 1 : -1;
 }
-
 double diameter(vector<PT> &p) {
     int n = (int)p.size();
     if (n == 1) return 0;
@@ -629,8 +625,6 @@ circle minimum_enclosing_circle(vector<PT> &p) {
     }
     return c;
 }
-
-
 pair<PT, int> point_poly_tangent(vector<PT> &p, PT Q, int dir, int l, int r) {
     while (r - l > 1) {
         int mid = (l + r) >> 1;
@@ -665,7 +659,6 @@ pair<int, int> tangents_from_point_to_polygon(vector<PT> &p, PT Q){
     int cw = point_poly_tangent(p, Q, -1, 0, (int)p.size() - 1).second;
     return make_pair(ccw, cw);
 }
-
 // minimum distance from a point to a convex polygon
 // it assumes point lie strictly outside the polygon
 double dist_from_point_to_polygon(vector<PT> &p, PT z) {
@@ -732,7 +725,6 @@ double maximum_dist_from_polygon_to_polygon(vector<PT> &u, vector<PT> &v){ //O(n
     }
     return sqrt(ans);
 }
-
 // rotate the polygon such that the (bottom, left)-most point is at the first position
 void reorder_polygon(vector<PT> &p) {
   int pos = 0;
