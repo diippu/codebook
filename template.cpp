@@ -14,3 +14,5 @@ mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 // __builtin_clz() -> number of leading 0bits from msb
 // __builtin_ctz() -> number of leading 0bits from lsb
 //ios_base::sync_with_stdio(false); cin.tie(0);
+//251195353 941305093 910302307 289264043 754423031
+//73993850088948941 59347604420242883 82238484424873151 34311665296556849 64787050444242827
